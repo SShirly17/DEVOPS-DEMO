@@ -1,0 +1,21 @@
+
+name: Shopping Website CI
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Check Website File
+        run: test -f index.html
+
+      - name: Display Success
+        run: echo "Website test successful!"
